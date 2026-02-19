@@ -36,4 +36,7 @@ class RGB_sensor:
         
         return color
     
+    def is_found(self):
+        return self.interpret_colors == "red"
+    
     
