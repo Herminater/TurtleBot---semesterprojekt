@@ -12,9 +12,6 @@ pub = node.create_publisher(Twist, 'cmd_vel', qos)
 twist = Twist()
 
 
-print("Sætter linear x til 100")
-
-
 twist.linear.x = 0.0
 twist.linear.y = 0.0
 twist.angular.z = 0.0

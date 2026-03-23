@@ -12,13 +12,25 @@ twist = Twist()
 
 
 while True: 
-    print("Sætter linear x til 100")
-
+    print("Stopper")
     twist.linear.x = 0.0
     twist.linear.y = 0.0
-    twist.linear.z = 0.0
+    twist.angular.z = 0.0
 
     pub.publish(twist)
-    time.sleep(1)
+
+    time.sleep(3)
+    print("Starter")
+
+    # twist.linear.x = -0.105
+    twist.linear.x = 0.0
+    twist.linear.y = 0.0
+    twist.angular.z = 1.62
+    # twist.angular.z = 1.57
+
+
+
+    pub.publish(twist)
+    time.sleep(1.0)
 
 
