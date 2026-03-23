@@ -104,8 +104,8 @@ class turtlebot(Node):
         self.frontleft = min([x for x in self.ranges[self.length//2+11:self.length//2+31] if not math.isnan(x)]+ [10])
         self.right = min([x for x in self.ranges[self.length//2-62:self.length//2-32] if not math.isnan(x)]+ [10])
         self.left = min([x for x in self.ranges[self.length//2+32:self.length//2+62] if not math.isnan(x)]+ [10])
-        self.backright = min([x for x in self.ranges[self.length//2-83:self.length//2-63] if not math.isnan(x)]+ [10])
-        self.backleft=min([x for x in self.ranges[self.length//2+63:self.length//2+83] if not math.isnan(x)]+ [10])
+        self.backright = min([x for x in self.ranges[self.length//2-100:self.length//2-63] if not math.isnan(x)]+ [10])
+        self.backleft=min([x for x in self.ranges[self.length//2+63:self.length//2+100] if not math.isnan(x)]+ [10])
 
 
         self.free_left = [x for x in self.ranges[self.length//2 +10 : self.length//2+91] if x < 0.4]

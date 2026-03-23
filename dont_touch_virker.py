@@ -37,11 +37,11 @@ class turtlebot(Node):
         # farvesensor init
         #####################
 
-        # bus = smbus.SMBus(1)
-        # bus.write_byte_data(0x44, 0x01, 0x05)
-        red1 = False
-        red2 = False
-        red3 = False
+        self.bus = smbus.SMBus(1)
+        self.bus.write_byte_data(0x44, 0x01, 0x05)
+        self.red1 = False
+        self.red2 = False
+        self.red3 = False
         # led = LED(17)
 
         ####################
@@ -73,6 +73,13 @@ class turtlebot(Node):
 
     def update_data(self):
         self.move()
+        test = self.get_color()
+        if test:
+            print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+            print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+            print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+
+
         # if self.ranges:
         #     print("UPDATE")
         #     self.x_original, self.y_original, self.x_final, self.y_final = self.behandl_data(self.ranges, self.angle_min, self.angle_increment)
@@ -102,7 +109,7 @@ class turtlebot(Node):
         self.backleft=min([x for x in self.ranges[self.length//2+63:self.length//2+83] if not math.isnan(x)]+ [10])
 
 
-        self.free_left = [x for x in self.ranges[self.length//2 +10 : self.length//2+91] if x < 0.4]
+        self.free_left = [x for x in self.ranges[self.length//2+10 : self.length//2+91] if x < 0.4]
         self.free_right = [x for x in self.ranges[self.length//2-91 : self.length//2-10 ] if x <0.4]
 
         self.nearest_right_dist = 0
@@ -150,7 +157,7 @@ class turtlebot(Node):
     def set_angular_speed(self, add):
         # print("Angular",add)
 
-        if abs(add) >= 1.0:
+        if abs(add) >= 1.7:
             self.twist.angular.z = 1.0
         else:
             self.twist.angular.z = add
@@ -161,34 +168,33 @@ class turtlebot(Node):
             return
         self.handle_data()
 
-
-        if (self.backright < 0.3 and not self.right < 0.4 and not self.frontright < 0.4):
+        print(self.backright, self.right, self.frontright)
+        if (self.backright < 0.3 and not self.right < 0.3 and not self.frontright < 0.2):
             print("HJØRNE")
             self.set_speed_linear(0.0)
-            self.set_angular_speed(-0.9)
-            self.pub.publish(self.twist)
+            self.set_angular_speed(-1.6)
 
         ##############
         ## FAILSAFE
         ##############
 
-        # elif (self.empty_front):
-        #     print("BACK")
-        #     self.set_speed_linear(0.1)
-        #     self.set_angular_speed(0.0)
-        # elif self.empty_left and self.empty_right:
-        #     print("DONE")
-        #     self.set_speed_linear(0.0)
-        #     self.set_angular_speed(0.0)
-        # elif self.empty_right:
-        #     print("RIGHT")
-        #     self.set_angular_speed(0.5)
-        #     self.set_speed_linear(0.0)
-        # elif self.empty_left:
-        #     print("LEFT")
-        #     self.set_angular_speed(-0.5)
-        #     self.set_speed_linear(0.0)
+        elif (self.empty_front):
+            print("BACK")
+            self.set_speed_linear(0.1)
+            self.set_angular_speed(0.0)
+        elif self.empty_left and self.empty_right:
+            print("DONE")
+            self.set_speed_linear(0.0)
+            self.set_angular_speed(0.0)
+        elif self.empty_right:
+            print("RIGHT")
+            self.set_angular_speed(0.5)
+            self.set_speed_linear(0.05)
 
+        elif self.empty_left:
+            print("LEFT")
+            self.set_angular_speed(-0.5)
+            self.set_speed_linear(0.05)
 
         elif (self.front < 0.2): # Hvis vi er for tæt, men fortsat ikke helt ved muren, skal vi bakke og dreje
             print("1")
@@ -229,15 +235,18 @@ class turtlebot(Node):
         
         b_green_high = self.bus.read_byte_data(0x44, 0x0A) # green
         b_green_low = self.bus.read_byte_data(0x44, 0x09) 
-        green = (float(((b_green_high << 8) + b_green_low)) /65535) * 255
+        green = (float(((b_green_high << 8) + b_green_low)) / 65535) * 255
 
         res = False
+        # print(red, blue, green)
         # due to a faulty something we have created this monster that only detects red
-        if blue * 0.75 > green and blue * 0.75 > red and blue > 170:
-            print("See red")
+        if (blue > red and blue > green):
+            print("red")
             res = True
+            return True
         else:
-            print("Does not see red")
+            print("Ikke rød")
+       
         
 
         # save the last 3 values
