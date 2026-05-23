@@ -100,17 +100,17 @@ class plotter:
         fig, ax = plt.subplots()
 
         x_test, y_test, x_test_final, y_test_final = self.behandl_data(self.ranges, self.angle_min, self.angle_increment)
-        # func_y = lambda  x : 2
-        # func_x = lambda  y : -22
-        # func_x2 = lambda  y : 22
+        func_y = lambda  x : 2
+        func_x = lambda  y : -22
+        func_x2 = lambda  y : 22
 
         print("RUNNING")
-        # x_hjem, y_hjem = self.lav_funktionsdata_y(func_y, -20,20)
-        # x_hjem_2, y_hjem_2 = self.lav_funktionsdata_x(func_x, -20,20)
-        # x_hjem_3, y_hjem_3 = self.lav_funktionsdata_x(func_x2, -5,5)
+        x_hjem, y_hjem = self.lav_funktionsdata_y(func_y, -20,20)
+        x_hjem_2, y_hjem_2 = self.lav_funktionsdata_x(func_x, -20,20)
+        x_hjem_3, y_hjem_3 = self.lav_funktionsdata_x(func_x2, -5,5)
 
-        # x_hjem += x_hjem_2 + x_hjem_3
-        # y_hjem += y_hjem_2 + y_hjem_3
+        x_hjem += x_hjem_2 + x_hjem_3
+        y_hjem += y_hjem_2 + y_hjem_3
 
         empty_x = []
         empty_y=[]
@@ -118,16 +118,16 @@ class plotter:
         # lav 3 grader 
         graph = ax.plot(self.punkter_x, self.punkter_y, 'o', markersize = 1, color = "green")[0]
         graph1 = ax.plot(x_test, y_test,'o', markersize = 2, color = "blue")[0]
-        graph2 = ax.plot(x_test_final,y_test_final, 'o', markersize = 2, color = "red")[0]
-        # graph2 = ax.plot(empty_x, empty_y, 'o', markersize = 2, color = "red")[0]
+        # graph2 = ax.plot(x_test_final,y_test_final, 'o', markersize = 2, color = "red")[0]
+        # graph2 = ax.plot(empty_x, empty_y, 'o', markersize = 2, color = "yellow")[0]
         print("RUNNING")
         # graph3 = ax.plot(x_hjem,y_hjem, 'o', markersize = 2, color = "purple")[0]
 
-        # self.remove_extra_data_and_draw_lines(x_hjem, y_hjem)
+        self.remove_extra_data_and_draw_lines(x_hjem, y_hjem)
 
-        # plt.plot(x_test, y_test, 's',markersize = 2, color = "blue")
+        plt.plot(x_test, y_test, 's',markersize = 2, color = "blue")
         # plt.plot(x_test_final, y_test_final, 's', markersize = 2, color =  "red")
-        # plt.plot(self.punkter_x, self.punkter_y, '.',markersize = 1, color = "green")
+        plt.plot(self.punkter_x, self.punkter_y, '.',markersize = 1, color = "green")
 
 
         def update(frame):
@@ -137,15 +137,15 @@ class plotter:
             x_test, y_test, x_test_final, y_test_final = self.behandl_data(self.ranges, self.angle_min, self.angle_increment)
 
             # opdater data på graferne
-            # graph1.set_xdata(x_test)
-            # graph1.set_ydata(y_test)
+            graph1.set_xdata(x_test)
+            graph1.set_ydata(y_test)
 
             graph2.set_xdata(x_test_final)
             graph2.set_ydata(y_test_final)
 
-            # graph2.set_xdata(empty_x)
-            # graph2.set_ydata(empty_y)
-            # print((0.3, -0.4) in self.spots)
+            graph2.set_xdata(empty_x)
+            graph2.set_ydata(empty_y)
+            print((0.3, -0.4) in self.spots)
 
 
             # evt append til en af listerne her
@@ -172,17 +172,17 @@ class plotter:
             x_test_final.append(self.curr_x)
             y_test_final.append(self.curr_y)
 
-            self.spots[self.curr_x, self.curr_y] = 1
+            # self.spots[self.curr_x, self.curr_y] = 1
 
-            # empty_x.append(self.curr_x)
-            # empty_y.append(self.curr_y)
+            # # empty_x.append(self.curr_x)
+            # # empty_y.append(self.curr_y)
 
 
 
             # time.sleep(0.5)
 
         # animationsfunktion
-
+        # update()
     
         # self.find_best_path()
         print("RUNNING")
@@ -209,9 +209,9 @@ class plotter:
         return x_coords, y_coords
 
 
-# p = plotter()
+p = plotter()
 
-# p.run_flere_plots()
+p.run_flere_plots()
 
 
 

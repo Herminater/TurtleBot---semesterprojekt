@@ -242,23 +242,10 @@ class turtlebot(Node):
         # due to a faulty something we have created this monster that only detects red
         if (blue > red and blue > green):
             print("red")
-            res = True
             return True
         else:
             print("Ikke rød")
-       
-        
 
-        # save the last 3 values
-        self.red3 = self.red2
-        self.red2 = self.red1
-        self.red1 = res
-
-        # if last 3 values are red, we must be seeing red:)
-        if (self.red1 and self.red2 and self.red3): # kan gøres bedre ved at gemme flere readings og så sige fx red = 4/6 røde
-            return True
-        else:
-            return False
     
     def turn_on_off_LED(self):
         if self.get_color():
